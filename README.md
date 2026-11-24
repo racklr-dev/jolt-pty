@@ -1,10 +1,9 @@
 # jolt-pty — POSIX pseudo-terminal primitives
 
 POSIX pseudo-terminal primitives for [jolt](https://github.com/jolt-lang/jolt),
-bound to libc through [jolt.ffi](https://github.com/jolt-lang/jolt). This is
-the reusable PTY core of dirge's sandbox/microvm pty harness (`open_pty`, raw
-mode, termios save/restore, stdin redirect) plus the console-relay half of its
-pty relay.
+bound to libc through [jolt.ffi](https://github.com/jolt-lang/jolt): `open_pty`,
+raw mode, termios save/restore, stdin redirect, plus an interactive console
+relay that copies stdio to and from the pty.
 
 ## Requirements
 
@@ -62,8 +61,8 @@ Interactive relay — copy stdio ↔ pty, applying the host terminal size:
 
 `relay!` copies bytes between the pty primary and host stdin/stdout until the
 child exits, first copying the host terminal size to the pty. The RFC 4254 §8
-ECHO=1 handshake is intentionally not ported: it exists only because dirge's
-TUI owns `/dev/tty` in raw mode, which a library consumer does not.
+ECHO=1 handshake is intentionally not ported: it exists only for interactive
+TUIs that own `/dev/tty` in raw mode, which a library consumer does not.
 
 termios snapshots are byte-arrays over a fixed 256-byte buffer — generous for
 glibc x86_64/aarch64 (60 bytes) and macOS (72 bytes). Constants are resolved
