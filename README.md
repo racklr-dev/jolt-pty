@@ -7,7 +7,7 @@ relay that copies stdio to and from the pty.
 
 ## Requirements
 
-- [jolt](https://github.com/jolt-lang/jolt) 0.8.28+ to run the tests
+- [jolt](https://github.com/jolt-lang/jolt) 0.8.32+ to run the tests
 - A POSIX host (Linux or macOS); no external libraries — libc symbols resolve
   from the process
 
